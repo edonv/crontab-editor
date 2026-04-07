@@ -1,0 +1,31 @@
+{
+  "name": "crontab-editor",
+  "version": "0.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "",
+  "repository": "github:edonv/crontab-editor",
+  "author": "edonv",
+  "private": false,
+  "sponsor": {
+    "url": "https://github.com/sponsors/edonv"
+  },
+  "scripts": {
+    "publish": "rm -r ./dist ; npm run gen-build && npm publish",
+    "build": "tsc --build tsconfig.build.json",
+    "test": "tsc && node dist/test/crontab-editor.test.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "/README.md",
+    "/LICENSE.md",
+    "/dist/"
+  ],
+  "dependencies": {
+    
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  }
+}
