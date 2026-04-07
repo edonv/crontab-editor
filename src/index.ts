@@ -1,0 +1,226 @@
+import { createElement } from "./helpers/dom.js";
+
+import { computeNewCaretPositionFromComponent, parseCurrentComponentFromCaretPosition } from "./helpers/caret-to-from-component.js";
+import { allComponentOptionDescs, allComponents, allSharedOptionDescs, Component } from "./helpers/types.js";
+
+class CrontabEditor {
+    // Externally-managed elements
+    private textField: HTMLInputElement;
+    private wrapperDiv: HTMLDivElement;
+
+    // State
+    private currentComponent: Component | null;
+    private currentlyActiveButton: Element | null;
+
+    // Internally-managed elements
+    private helperPopover: HTMLDivElement;
+    private readableTextSpan: HTMLSpanElement;
+    private componentsWrapper: HTMLDivElement;
+    private componentButtonsSpan: HTMLSpanElement;
+    private componentOptionsTable: HTMLTableElement;
+
+    constructor(
+        textField: HTMLInputElement,
+        wrapperDiv: HTMLDivElement,
+    ) {
+        this.textField = textField;
+        this.wrapperDiv = wrapperDiv;
+        this.currentComponent = null;
+
+        this.prepTextEditor();
+        this.build();
+    }
+
+    private prepTextEditor() {
+        if (!this.textField.hasAttribute('title')) {
+            this.textField.setAttribute('title', 'Crontab editor');
+        }
+
+        // TODO: figure out why this pattern has an error
+        this.textField.setAttribute(
+            'pattern',
+            "((((\d+,)+\d+|(\d+(\/|\-|#)\d+)|\d+L?|\*(\/\d+)?|L(\-\d+)?|\?|[A-Z]{3}(\-[A-Z]{3})?) ?){5,7})|(@(annually|yearly|monthly|weekly|daily|hourly|reboot))|(@every (\d+(ns|us|µs|ms|s|m|h))+)",
+        );
+
+        // Reacting to input changes (content or selection changes)
+        this.textField.addEventListener('input', (ev) => {
+            this.textFieldInputEvent(ev);
+        });
+        this.textField.addEventListener('selectionchange', (ev) => {
+            const target = ev.target as HTMLInputElement;
+            // Only call function if text isn't actually selected
+            if (target.selectionStart == target.selectionEnd) {
+                this.textFieldSelectionChangeEvent(ev);
+            }
+        });
+    }
+
+    /** Build the helper popover. */
+    private build() {
+        const fragment = window.document.createDocumentFragment();
+
+        // Create bones
+        this.helperPopover = createElement(
+            'div',
+            'crontab-helper',
+        );
+
+        this.readableTextSpan = createElement(
+            'span',
+            'human-readable',
+            'Human Readable',
+        );
+        this.helperPopover.appendChild(this.readableTextSpan);
+
+        this.componentsWrapper = createElement(
+            'div',
+            'crontab-components',
+        );
+
+        this.componentButtonsSpan = createElement(
+            'span',
+            'component-buttons',
+        );
+        this.componentsWrapper.appendChild(this.componentButtonsSpan);
+
+        this.componentOptionsTable = createElement(
+            'table',
+            'component-options',
+        );
+        this.componentsWrapper.appendChild(this.componentOptionsTable);
+
+        this.helperPopover.appendChild(this.componentsWrapper);
+
+        // Procedurally create content
+
+        // Generate buttons for each component
+        allComponents.forEach(c => {
+            const btn = document.createElement('span');
+            btn.classList.add('component');
+            btn.setAttribute('key', c);
+            btn.textContent = c;
+            btn.addEventListener('mouseup', (event) => {
+                this.componentButtonClicked(c, event.target as Element);
+            });
+            this.componentButtonsSpan.append(btn);
+        });
+
+        function createTBody(label: string, rows: Record<string, string>) {
+            const tbody = document.createElement('tbody');
+            tbody.classList.add(`${label}-options`);
+
+            for (const [token, desc] of Object.entries(rows)) {
+                const tr = document.createElement('tr');
+
+                const th = document.createElement('th');
+                th.textContent = token;
+                const td = document.createElement('td');
+                td.textContent = desc;
+
+                tr.append(th, td);
+                tbody.append(tr);
+            }
+
+            return tbody;
+        }
+
+        const optionHeaders: (Component | 'general')[] = ['general', ...allComponents];
+        const sharedOptionsTBody = createTBody('shared', allSharedOptionDescs);
+        this.componentOptionsTable.append(sharedOptionsTBody);
+
+        optionHeaders.forEach(header => {
+            const specifics = allComponentOptionDescs[header];
+            const tbody = createTBody(header, specifics);
+            this.componentOptionsTable.append(tbody);
+        });
+
+        this.wrapperDiv.appendChild(fragment);
+    }
+
+    // MARK: Helper Popover Events
+
+    private componentButtonClicked(
+        componentName: Component,
+        buttonClicked: Element,
+    ) {
+        this.textField.focus();
+        if (componentName == this.currentComponent) {
+            return;
+        }
+
+        // Update selected component
+        this.updateSelectedComponent(componentName, buttonClicked);
+
+        // Update cursor caret in text field
+        const newCaretPosition = computeNewCaretPositionFromComponent(
+            componentName,
+            this.textField.value,
+        );
+
+        this.textField.selectionStart = newCaretPosition.start;
+        this.textField.selectionEnd = newCaretPosition.end;
+    }
+
+    private updateSelectedComponent(
+        componentName: Component,
+        buttonClicked: Element,
+    ) {
+        if (!buttonClicked) {
+            console.warn('`button` is null.');
+            return;
+        }
+
+        console.log(componentName);
+        if (componentName == this.currentComponent) {
+            return;
+        }
+
+        // Update active button
+        this.currentlyActiveButton?.classList.remove('active');
+        buttonClicked.classList.add('active');
+
+        // Show/Hide table sections
+        const tbodyClassNameToHide = `${this.currentComponent ?? 'general'}-options`;
+        const tbodyClassNameToShow = `${componentName}-options`;
+        const tbodyToHide = this.componentOptionsTable.querySelector(`.${tbodyClassNameToHide}.active`);
+        tbodyToHide?.classList.remove('active');
+        const tbodyToShow = this.componentOptionsTable.querySelector(`.${tbodyClassNameToShow}`);
+        tbodyToShow?.classList.add('active');
+
+        this.currentComponent = componentName;
+        this.currentlyActiveButton = buttonClicked;
+    }
+
+    // MARK: Text Field Events
+
+    private textFieldInputEvent(event: InputEvent) {
+        console.info('input change:', (event.target as HTMLInputElement | null)?.value);
+    }
+
+    private textFieldSelectionChangeEvent(event: Event) {
+        if (event.target != this.textField
+            || !this.textField.selectionStart) {
+            return;
+        }
+
+        const componentName = parseCurrentComponentFromCaretPosition(
+            this.textField.selectionStart,
+            this.textField.value,
+        );
+
+        if (!componentName || componentName == this.currentComponent) {
+            return;
+        }
+
+        const matchingComponentButton = this.componentButtonsSpan.querySelector(`.component[key="${componentName}"]`);
+
+        if (matchingComponentButton) {
+            this.updateSelectedComponent(
+                componentName,
+                matchingComponentButton,
+            );
+        }
+    }
+}
+
+export default CrontabEditor;
