@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "type": "module",
   "license": "MIT",
-  "description": "",
+  "description": "HTML/JS crontab editor",
   "repository": "github:edonv/crontab-editor",
   "author": "edonv",
   "private": false,
