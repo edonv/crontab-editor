@@ -22,10 +22,7 @@
     "/LICENSE.md",
     "/dist/"
   ],
-  "dependencies": {
-    
-  },
   "devDependencies": {
-    "typescript": "^5.5.4"
+    "typescript": "^6.0.2"
   }
 }
