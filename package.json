@@ -4,6 +4,7 @@
   "type": "module",
   "license": "MIT",
   "description": "HTML/JS crontab editor",
+  "keywords": ["crontab", "editor", "form", "text field", "HTML", "JS"],
   "repository": "github:edonv/crontab-editor",
   "author": "edonv",
   "private": false,
