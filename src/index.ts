@@ -56,6 +56,14 @@ class CrontabEditor {
             }
         });
 
+        // Listen for "escape" keydown to close the popover
+        this.textField.addEventListener('keydown', (ev) => {
+            if (this.showingPopover
+                && /^esc(ape)?$/.test(ev.key.toLowerCase())) {
+                this.close();
+            }
+        });
+
         // Reacting to input changes (content or selection changes)
         this.textField.addEventListener('input', (ev) => {
             this.textFieldInputEvent(ev);
