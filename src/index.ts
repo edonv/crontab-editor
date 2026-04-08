@@ -26,6 +26,7 @@ class CrontabEditor {
         this.textField = textField;
         this.wrapperDiv = wrapperDiv;
         this.currentComponent = null;
+        this.currentlyActiveButton = null;
 
         this.prepTextEditor();
         this.build();
