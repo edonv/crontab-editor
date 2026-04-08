@@ -148,6 +148,7 @@ class CrontabEditor {
             this.componentOptionsTable.append(tbody);
         });
 
+        fragment.appendChild(this.helperPopover);
         this.wrapperDiv.appendChild(fragment);
     }
 
