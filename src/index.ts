@@ -46,6 +46,11 @@ class CrontabEditor {
         // if clicked anywhere that isn't the popover or the text field
         window.addEventListener('click', (ev) => {
             const target = ev.target as HTMLElement | null;
+            if (this.wrapperDiv?.contains(target)) {
+                this.textField.focus();
+                return;
+            }
+
             if (!this.wrapperDiv.contains(target) && target != this.textField) {
                 this.close();
             }
@@ -152,7 +157,6 @@ class CrontabEditor {
         componentName: Component,
         buttonClicked: Element,
     ) {
-        this.textField.focus();
         if (componentName == this.currentComponent) {
             return;
         }
