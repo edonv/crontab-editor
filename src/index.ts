@@ -31,6 +31,16 @@ class CrontabEditor {
         this.build();
     }
 
+    // MARK: Accessors
+
+    get value(): string {
+        return this.textField.value;
+    }
+
+    private get showingPopover(): boolean {
+        return this.helperPopover.classList.contains('open');
+    }
+
     // MARK: Open/Close Functions
 
     open() {
