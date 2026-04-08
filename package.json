@@ -12,7 +12,7 @@
     "url": "https://github.com/sponsors/edonv"
   },
   "scripts": {
-    "publish": "npm run gen-build && npm publish",
+    "publish": "npm run build && npm publish",
     "build": "rm -r ./dist ; tsc --build tsconfig.build.json",
     "test": "tsc && node dist/test/crontab-editor.test.js"
   },
