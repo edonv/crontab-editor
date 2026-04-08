@@ -13,7 +13,7 @@
   },
   "scripts": {
     "publish": "npm run build && npm publish",
-    "build": "rm -r ./dist ; tsc --build tsconfig.build.json",
+    "build": "rm -r ./dist ; tsc --build tsconfig.build.json && cp src/*.css dist",
     "test": "tsc && node dist/test/crontab-editor.test.js"
   },
   "main": "dist/index.js",
