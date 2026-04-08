@@ -29,10 +29,17 @@ class CrontabEditor {
     ) {
         this.id = crypto.randomUUID();
 
-        // Set text field's editor ID attribute for tying a text field element to an instance of `CrontabEditor`
-        this.textField.setAttribute(CrontabEditor.textFieldEditorIDAttributeName, this.id);
+        // Check for textField's associated editor ID
+        if (CrontabEditor.validateTextField(textField, this.id)) {
+            // Store `textField`
+            this.textField = textField;
+            // Set `this.textField`'s editor ID attribute to tie the text field element to this instance of `CrontabEditor`
+            this.textField.setAttribute(CrontabEditor.textFieldEditorIDAttributeName, this.id);
+        } else {
+            console.debug('Validation failed.')
+            return;
+        }
 
-        this.textField = textField;
         this.wrapperDiv = wrapperDiv;
         this.currentComponent = null;
         this.currentlyActiveButton = null;
@@ -63,6 +70,37 @@ class CrontabEditor {
     close() {
         this.helperPopover.classList.remove('open');
         this.textField.blur();
+    }
+
+    /**
+     * @returns If `true`, clear to continue set-up. If `false`, set-up should be skipped.
+     */
+    private static validateTextField(textField: HTMLInputElement, editorID: string): boolean {
+        // Check textEditor type
+        if (textField.getAttribute('type') != 'text') {
+            console.warn(
+                'Specified `<input>` element is not a `text` type of input. Skipping set-up.',
+            );
+            return false;
+        }
+
+        // Check for editor ID
+        const existingTextFieldEditorID = textField.getAttribute(CrontabEditor.textFieldEditorIDAttributeName);
+        if (existingTextFieldEditorID) {
+            if (existingTextFieldEditorID == editorID) {
+                console.warn(
+                    'Specified `<input>` element is already tied to this `CrontabEditor` instance. Skipping set-up.',
+                );
+            } else {
+                console.warn(
+                    'Specified `<input>` element is already tied to a different `CrontabEditor` instance. Skipping set-up.',
+                    existingTextFieldEditorID,
+                );
+            }
+            return false;
+        } else {
+            return true;
+        }
     }
 
     /**
