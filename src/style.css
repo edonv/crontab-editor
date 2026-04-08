@@ -1,0 +1,92 @@
+.crontab-helper,
+.crontab-editor {
+    font-family: monospace;
+}
+
+.crontab-editor {
+    /* Anchor name for placing popover */
+    anchor-name: --editor;
+
+    &:invalid {
+        background-color: red;
+    }
+}
+
+.crontab-helper {
+    /* Hide by default */
+    display: none;
+
+    /* Show with extra class */
+    &.open {
+        display: unset;
+    }
+
+    /* Popover placement */
+    position: absolute;
+    position-anchor: --editor;
+    top: calc(anchor(bottom));
+    left: calc(anchor(left));
+    margin: 0;
+
+    /* Style the box */
+    border: 1px solid black;
+    border-radius: 8px;
+    padding: 4px;
+    background-color: white;
+
+    .human-readable {
+        font-style: italic;
+    }
+
+    .crontab-components {
+        /* Resize div to fit content */
+        width: fit-content;
+
+        /* Buttons wrapper */
+        .component-buttons {
+            display: flex;
+            justify-content: space-between;
+
+            /* Individual component "buttons" */
+            .component {
+                cursor: pointer;
+                -webkit-user-select: none;
+                -moz-user-select: none;
+                user-select: none;
+                text-decoration-line: underline;
+
+                /* Style active component */
+                &.active {
+                    color: white;
+                    background-color: black;
+                }
+            }
+        }
+
+        /* Table */
+        table.component-options {
+            /* Fill up width of wrapper div */
+            width: 100%;
+            /* Horizontal padding */
+            padding: 0px 1em;
+
+            /* Horizontal gap between columns */
+            border-spacing: 2em 0px;
+
+            /* Hide inactive tbody sections (but keep .shared-options visible) */
+            tbody:not(.active, .shared-options) {
+                display: none;
+            }
+
+            /* right-align left column in table */
+            th {
+                text-align: right;
+            }
+
+            /* left-align right column in table */
+            td {
+                text-align: left;
+            }
+        }
+    }
+}
