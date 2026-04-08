@@ -226,7 +226,6 @@ class CrontabEditor {
             return;
         }
 
-        console.log(componentName);
         if (componentName == this.currentComponent) {
             return;
         }
