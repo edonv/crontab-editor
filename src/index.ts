@@ -45,6 +45,9 @@ class CrontabEditor {
         this.textField.blur();
     }
 
+    /**
+     * Prepare `this.textField`, as well as set up other event listeners.
+     */
     private prepTextEditor() {
         if (!this.textField.hasAttribute('title')) {
             this.textField.setAttribute('title', 'Crontab editor');
