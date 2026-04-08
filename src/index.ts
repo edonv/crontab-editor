@@ -71,7 +71,7 @@ class CrontabEditor {
 
     /** Build the helper popover. */
     private build() {
-        const fragment = window.document.createDocumentFragment();
+        const fragment = document.createDocumentFragment();
 
         // Create bones
         this.helperPopover = createElement(
