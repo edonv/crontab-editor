@@ -4,6 +4,10 @@ import { computeNewCaretPositionFromComponent, parseCurrentComponentFromCaretPos
 import { allComponentOptionDescs, allComponents, allSharedOptionDescs, Component } from "./helpers/types.js";
 
 class CrontabEditor {
+    private static textFieldEditorIDAttributeName = 'crontab-editor-id';
+
+    private id: string;
+
     // Externally-managed elements
     private textField: HTMLInputElement;
     private wrapperDiv: HTMLDivElement;
@@ -23,6 +27,11 @@ class CrontabEditor {
         textField: HTMLInputElement,
         wrapperDiv: HTMLDivElement,
     ) {
+        this.id = crypto.randomUUID();
+
+        // Set text field's editor ID attribute for tying a text field element to an instance of `CrontabEditor`
+        this.textField.setAttribute(CrontabEditor.textFieldEditorIDAttributeName, this.id);
+
         this.textField = textField;
         this.wrapperDiv = wrapperDiv;
         this.currentComponent = null;
