@@ -72,6 +72,8 @@ class CrontabEditor {
         // Open the helper when the text field becomes focused
         this.textField.addEventListener('focus', (ev) => {
             this.open();
+            // Use `textFieldSelectionChangeEvent()` as a means to automatically update the current component in the popover
+            this.textFieldSelectionChangeEvent(ev);
         });
 
         // Add click event listener to the window to close the popover
