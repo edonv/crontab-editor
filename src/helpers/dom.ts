@@ -8,7 +8,7 @@ export function createElement<K extends keyof HTMLElementTagNameMap>(
     const classList = typeof classNames == 'string'
         ? [classNames]
         : classNames;
-    e.classList.add(...classNames);
+    e.classList.add(...classList);
 
     if (content !== undefined) {
         e.textContent = content;
