@@ -63,6 +63,9 @@ class CrontabEditor {
             this.textField.setAttribute('title', 'Crontab editor');
         }
 
+        // Add `crontab-editor` class to textEditor for internal styling
+        this.textField.classList.add('crontab-editor');
+
         // TODO: figure out why this pattern has an error
         this.textField.setAttribute(
             'pattern',
