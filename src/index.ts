@@ -42,6 +42,15 @@ class CrontabEditor {
             "((((\d+,)+\d+|(\d+(\/|\-|#)\d+)|\d+L?|\*(\/\d+)?|L(\-\d+)?|\?|[A-Z]{3}(\-[A-Z]{3})?) ?){5,7})|(@(annually|yearly|monthly|weekly|daily|hourly|reboot))|(@every (\d+(ns|us|µs|ms|s|m|h))+)",
         );
 
+        // Add click event listener to the window to close the popover
+        // if clicked anywhere that isn't the popover or the text field
+        window.addEventListener('click', (ev) => {
+            const target = ev.target as HTMLElement | null;
+            if (!this.wrapperDiv.contains(target) && target != this.textField) {
+                this.close();
+            }
+        });
+
         // Reacting to input changes (content or selection changes)
         this.textField.addEventListener('input', (ev) => {
             this.textFieldInputEvent(ev);
