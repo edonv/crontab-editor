@@ -207,6 +207,10 @@ class CrontabEditor {
     // MARK: Text Field Events
 
     private textFieldInputEvent(event: InputEvent) {
+        if (event.target != this.textField) {
+            return;
+        }
+
         console.info('input change:', (event.target as HTMLInputElement | null)?.value);
     }
 
