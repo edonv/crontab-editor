@@ -31,6 +31,20 @@ class CrontabEditor {
         this.build();
     }
 
+    // MARK: Open/Close Functions
+
+    open() {
+        this.helperPopover.classList.add('open');
+        if (document.activeElement != this.textField) {
+            this.textField.focus();
+        }
+    }
+
+    close() {
+        this.helperPopover.classList.remove('open');
+        this.textField.blur();
+    }
+
     private prepTextEditor() {
         if (!this.textField.hasAttribute('title')) {
             this.textField.setAttribute('title', 'Crontab editor');
