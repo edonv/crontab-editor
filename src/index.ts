@@ -84,7 +84,7 @@ class CrontabEditor {
             'human-readable',
             'Human Readable',
         );
-        this.helperPopover.appendChild(this.readableTextSpan);
+        this.helperPopover.append(this.readableTextSpan);
 
         this.componentsWrapper = createElement(
             'div',
@@ -95,15 +95,15 @@ class CrontabEditor {
             'span',
             'component-buttons',
         );
-        this.componentsWrapper.appendChild(this.componentButtonsSpan);
+        this.componentsWrapper.append(this.componentButtonsSpan);
 
         this.componentOptionsTable = createElement(
             'table',
             'component-options',
         );
-        this.componentsWrapper.appendChild(this.componentOptionsTable);
+        this.componentsWrapper.append(this.componentOptionsTable);
 
-        this.helperPopover.appendChild(this.componentsWrapper);
+        this.helperPopover.append(this.componentsWrapper);
 
         // Procedurally create content
 
@@ -148,8 +148,8 @@ class CrontabEditor {
             this.componentOptionsTable.append(tbody);
         });
 
-        fragment.appendChild(this.helperPopover);
-        this.wrapperDiv.appendChild(fragment);
+        fragment.append(this.helperPopover);
+        this.wrapperDiv.append(fragment);
     }
 
     // MARK: Helper Popover Events
