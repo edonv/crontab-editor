@@ -4,7 +4,7 @@ import typescript from '@rollup/plugin-typescript';
 export default defineConfig({
     input: 'src/index.ts',
     output: {
-        dir: 'dist',        
+        dir: 'dist',
         format: 'es',
     },
     plugins: [
