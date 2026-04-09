@@ -29,3 +29,7 @@
     ...
 </body>
 ```
+
+## To-Do's
+
+- [ ] Clean up CSS and document classes for easier external styling.
