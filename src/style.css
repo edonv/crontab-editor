@@ -27,6 +27,8 @@
     top: calc(anchor(bottom));
     left: calc(anchor(left));
     margin: 0;
+    /* Ensure it's above the rest of the interface */
+    z-index: 1000;
 
     /* Style the box */
     border: 1px solid black;
