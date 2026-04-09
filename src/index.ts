@@ -3,7 +3,7 @@ import { createElement } from "./helpers/dom.js";
 import { computeNewCaretPositionFromComponent, parseCurrentComponentFromCaretPosition } from "./helpers/caret-to-from-component.js";
 import { allComponentOptionDescs, allComponents, allSharedOptionDescs, Component } from "./helpers/types.js";
 
-class CrontabEditor {
+export default class CrontabEditor {
     private static textFieldEditorIDAttributeName = 'crontab-editor-id';
 
     private id: string;
@@ -332,5 +332,3 @@ class CrontabEditor {
         }
     }
 }
-
-export default CrontabEditor;
