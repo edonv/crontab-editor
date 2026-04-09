@@ -12,7 +12,7 @@
     "url": "https://github.com/sponsors/edonv"
   },
   "scripts": {
-    "publish": "npm run build && npm publish",
+    "prepublishOnly": "npm run build",
     "build": "rm -r ./dist ; tsc --build tsconfig.json && cp src/*.css dist"
   },
   "main": "dist/index.js",
