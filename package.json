@@ -16,6 +16,7 @@
     "build": "rm -r ./dist ; tsc --build tsconfig.json && cp src/*.css dist"
   },
   "main": "dist/index.js",
+  "style": "dist/style.css",
   "types": "dist/index.d.ts",
   "files": [
     "/README.md",
