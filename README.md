@@ -33,3 +33,4 @@
 ## To-Do's
 
 - [ ] Clean up CSS and document classes for easier external styling.
+- [ ] Update `rollup` config to eliminate need for imports and the client import can use jsdelivr's default file directly
