@@ -14,11 +14,11 @@
 
 .crontab-helper {
     /* Hide by default */
-    display: none;
+    visibility: hidden;
 
     /* Show with extra class */
     &.open {
-        display: unset;
+        visibility: unset;
     }
 
     /* Popover placement */
